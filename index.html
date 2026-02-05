@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Travel Service - القاهرة 2025 | خدمات سياحية فاخرة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- GSAP Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/TextPlugin.min.js"></script>
+    
+    <!-- Polyfills for older browsers -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/core-js/3.32.1/minified.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fetch/3.6.2/fetch.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/element-closest/3.0.2/index.min.js"></script>
+    
+    <style>
+        :root {
+            --primary-color: #0a3d62;
+            --secondary-color: #f9c74f;
+            --accent-color: #43aa8b;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --cairo-color: #c19a6b;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo h1 {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            margin-right: 10px;
+        }
+        
+        .logo span {
+            color: var(--secondary-color);
+        }
+        
+        .cairo-badge {
+            background-color: var(--cairo-color);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-right: 10px;
+            display: inline-block;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-right: 20px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 600;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        nav ul li a:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(10, 61, 98, 0.85), rgba(10, 61, 98, 0.9)), url('https://images.unsplash.com/photo-1572252009286-268acec5ca0a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 120px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: var(--dark-color);
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .btn:hover {
+            background-color: #e6b400;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Floating elements in hero */
+        .floating-element {
+            position: absolute;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            backdrop-filter: blur(5px);
+            z-index: 1;
+            opacity: 0;
+        }
+        
+        .floating-1 {
+            top: 20%;
+            right: 10%;
+            width: 120px;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .floating-2 {
+            bottom: 30%;
+            left: 8%;
+            width: 100px;
+            animation: float 8s ease-in-out infinite 1s;
+        }
+        
+        .floating-3 {
+            top: 40%;
+            left: 15%;
+            width: 80px;
+            animation: float 7s ease-in-out infinite 0.5s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        /* Year 2025 Badge */
+        .year-badge {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            background-color: var(--accent-color);
+            color: white;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            z-index: 3;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            transform: scale(0);
+        }
+        
+        /* Services Section */
+        .section-title {
+            text-align: center;
+            margin: 60px 0 40px;
+        }
+        
+        .section-title h2 {
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+            opacity: 0;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 70px;
+            height: 4px;
+            background-color: var(--secondary-color);
+            bottom: -10px;
+            right: 50%;
+            transform: translateX(50%);
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .service-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .service-icon {
+            background-color: var(--primary-color);
+            color: white;
+            font-size: 2.5rem;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .service-content {
+            padding: 25px;
+        }
+        
+        .service-content h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .service-content p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        /* About Section */
+        .about {
+            background-color: white;
+            padding: 80px 0;
+        }
+        
+        .about-container {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+            padding-left: 30px;
+            opacity: 0;
+            transform: translateX(-50px);
+        }
+        
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            transform: translateX(50px);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        /* Contact Section */
+        .contact {
+            padding: 80px 0;
+            background-color: #f0f4f8;
+        }
+        
+        .contact-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+        
+        .contact-info {
+            flex: 1;
+            min-width: 300px;
+            opacity: 0;
+            transform: translateX(-50px);
+        }
+        
+        .contact-form {
+            flex: 1;
+            min-width: 300px;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            opacity: 0;
+            transform: translateX(50px);
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .contact-icon {
+            background-color: var(--primary-color);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            margin-left: 15px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        /* Cairo Highlight */
+        .cairo-highlight {
+            background: linear-gradient(135deg, var(--primary-color), var(--cairo-color));
+            color: white;
+            padding: 60px 0;
+            margin: 40px 0;
+            text-align: center;
+        }
+        
+        .cairo-highlight h3 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .pyramid-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 3px;
+            background-color: var(--accent-color);
+            bottom: 0;
+            right: 0;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--secondary-color);
+            padding-right: 5px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+            
+            .floating-element {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                right: 0;
+                width: 100%;
+                background-color: white;
+                flex-direction: column;
+                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+                padding: 20px 0;
+            }
+            
+            nav ul.active {
+                display: flex;
+            }
+            
+            nav ul li {
+                margin: 0;
+                text-align: center;
+            }
+            
+            nav ul li a {
+                display: block;
+                padding: 15px;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .about-text, .about-image {
+                padding: 0;
+                margin-bottom: 30px;
+            }
+            
+            .year-badge {
+                top: 15px;
+                left: 15px;
+                width: 60px;
+                height: 60px;
+                font-size: 1.4rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero {
+                padding: 90px 0;
+            }
+            
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .service-card {
+                margin-bottom: 20px;
+            }
+        }
+        
+        /* GSAP Animation Classes */
+        .gsap-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        /* Polyfill fallback styles */
+        .no-js .service-card,
+        .no-js .section-title h2,
+        .no-js .hero h2,
+        .no-js .hero p,
+        .no-js .btn {
+            opacity: 1;
+            transform: none;
+        }
+    </style>
+</head>
+<body class="no-js">
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="cairo-badge">القاهرة</div>
+                <h1>Luxury <span>Travel</span> Service</h1>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav>
+                <ul id="mainMenu">
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#services">خدماتنا</a></li>
+                    <li><a href="#cairo">القاهرة 2025</a></li>
+                    <li><a href="#about">من نحن</a></li>
+                    <li><a href="#contact">اتصل بنا</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="year-badge" id="yearBadge">2025</div>
+        
+        <div class="floating-element floating-1">
+            <i class="fas fa-plane" style="font-size: 2rem; color: var(--secondary-color);"></i>
+            <p style="margin-top: 10px; font-size: 0.9rem;">رحلات عالمية</p>
+        </div>
+        
+        <div class="floating-element floating-2">
+            <i class="fas fa-passport" style="font-size: 2rem; color: var(--accent-color);"></i>
+            <p style="margin-top: 10px; font-size: 0.9rem;">تأشيرات بضمان</p>
+        </div>
+        
+        <div class="floating-element floating-3">
+            <i class="fas fa-umbrella-beach" style="font-size: 2rem; color: white;"></i>
+            <p style="margin-top: 10px; font-size: 0.9rem;">عطلات فاخرة</p>
+        </div>
+        
+        <div class="container hero-content">
+            <h2 id="heroTitle">رحلات فاخرة تليق بك في القاهرة 2025</h2>
+            <p id="heroText">نقدم مجموعة متكاملة من خدمات السفر والسياحة الفاخرة من قلب القاهرة، من استصدار التأشيرات إلى تنظيم رحلات الحج والعمرة، وحجز التذاكر وخدمات النقل الفاخر. خبرة تمتد لأكثر من 15 عاماً في مجال السياحة.</p>
+            <a href="#services" class="btn" id="heroButton">اكتشف خدماتنا لعام 2025</a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2 id="servicesTitle">خدماتنا المتكاملة 2025</h2>
+                <p>نقدم مجموعة واسعة من الخدمات السياحية لتلبية جميع احتياجاتك</p>
+            </div>
+            
+            <div class="services-grid">
+                <!-- Service 1: Incoming -->
+                <div class="service-card" id="service1">
+                    <div class="service-icon">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>السياحة الوافدة (Incoming)</h3>
+                        <p>تنظيم رحلات سياحية داخلية للزوار الأجانب، وتقديم برامج سياحية متكاملة تشمل زيارة المعالم التاريخية والترفيهية مع خدمات الإرشاد السياحي.</p>
+                        <a href="#" class="btn" style="background-color: var(--accent-color); color: white;">تفاصيل أكثر</a>
+                    </div>
+                </div>
+                
+                <!-- Service 2: Visa & Services -->
+                <div class="service-card" id="service2">
+                    <div class="service-icon">
+                        <i class="fas fa-passport"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>التأشيرات والخدمات القنصلية</h3>
+                        <p>نساعدك في استصدار جميع أنواع التأشيرات (سياحية، عمل، زيارة، دراسة) لأغلب دول العالم مع متابعة كاملة للإجراءات حتى الحصول عليها.</p>
+                        <a href="#" class="btn" style="background-color: var(--accent-color); color: white;">تفاصيل أكثر</a>
+                    </div>
+                </div>
+                
+                <!-- Service 3: Ticketing -->
+                <div class="service-card" id="service3">
+                    <div class="service-icon">
+                        <i class="fas fa-plane"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>حجز التذاكر</h3>
+                        <p>حجز تذاكر طيران بأسعار مميزة لجميع خطوط الطيران العالمية والداخلية، مع إمكانية التعديل والإلغاء وتقديم عروض حصرية للعملاء الدائمين.</p>
+                        <a href="#" class="btn" style="background-color: var(--accent-color); color: white;">تفاصيل أكثر</a>
+                    </div>
+                </div>
+                
+                <!-- Service 4: Haj & Umra -->
+                <div class="service-card" id="service4">
+                    <div class="service-icon">
+                        <i class="fas fa-kaaba"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>حج وعمرة</h3>
+                        <p>تنظيم رحلات حج وعمرة بكافة خدماتها من تأمين السكن الفاخر القريب من الحرم، المواصلات، الوجبات، والإرشاد الديني طوال فترة الرحلة.</p>
+                        <a href="#" class="btn" style="background-color: var(--accent-color); color: white;">تفاصيل أكثر</a>
+                    </div>
+                </div>
+                
+                <!-- Service 5: Transportation -->
+                <div class="service-card" id="service5">
+                    <div class="service-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>خدمات النقل</h3>
+                        <p>تأجير سيارات فاخرة مع سائقين محترفين، نقل من المطارات والفنادق، وتنظيم رحلات برية بوسائل نقل مريحة وآمنة لجميع الوجهات.</p>
+                        <a href="#" class="btn" style="background-color: var(--accent-color); color: white;">تفاصيل أكثر</a>
+                    </div>
+                </div>
+                
+                <!-- Service 6: Outgoing -->
+                <div class="service-card" id="service6">
+                    <div class="service-icon">
+                        <i class="fas fa-suitcase-rolling"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>السياحة الصادرة (Outgoing)</h3>
+                        <p>تنظيم رحلات سياحية خارجية فاخرة، بما في ذلك الجولات الأوروبية، رحلات جنوب شرق آسيا، العطلات العائلية، وجولات شهر العسل الفاخرة.</p>
+                        <a href="#" class="btn" style="background-color: var(--accent-color); color: white;">تفاصيل أكثر</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cairo Highlight Section -->
+    <section class="cairo-highlight" id="cairo">
+        <div class="container">
+            <i class="fas fa-monument pyramid-icon"></i>
+            <h3 id="cairoTitle">القاهرة 2025: مركز السياحة الفاخرة في الشرق الأوسط</h3>
+            <p style="max-width: 800px; margin: 0 auto; font-size: 1.1rem;">مع حلول عام 2025، تعلن Luxury Travel Service عن توسعها الكبير في القاهرة، لتكون مركز عملياتنا الإقليمي. نقدم خدمات سياحية فاخرة من قلب العاصمة المصرية إلى جميع أنحاء العالم.</p>
+            <div style="margin-top: 30px; display: flex; justify-content: center; flex-wrap: wrap; gap: 20px;">
+                <div style="background-color: rgba(255,255,255,0.2); padding: 15px; border-radius: 10px; min-width: 200px;">
+                    <h4 style="color: var(--secondary-color);">موقع استراتيجي</h4>
+                    <p>في قلب القاهرة بالقرب من المطار الدولي</p>
+                </div>
+                <div style="background-color: rgba(255,255,255,0.2); padding: 15px; border-radius: 10px; min-width: 200px;">
+                    <h4 style="color: var(--secondary-color);">فريق محلي</h4>
+                    <p>فريق عمل مصري متخصص في السياحة الفاخرة</p>
+                </div>
+                <div style="background-color: rgba(255,255,255,0.2); padding: 15px; border-radius: 10px; min-width: 200px;">
+                    <h4 style="color: var(--secondary-color);">شراكات حصرية</h4>
+                    <p>شراكات مع أفضل الفنادق والخطوط الجوية</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>من نحن</h2>
+                <p>شركة رائدة في مجال الخدمات السياحية منذ عام 2008</p>
+            </div>
+            
+            <div class="about-container">
+                <div class="about-text" id="aboutText">
+                    <h3 style="color: var(--primary-color); margin-bottom: 20px; font-size: 1.8rem;">Luxury Travel Service - القاهرة 2025</h3>
+                    <p>نحن شركة سياحية رائدة متخصصة في تقديم خدمات سفر فاخرة وعالية الجودة لعملائنا الكرام. تأسست الشركة في عام 2008 وتمتلك خبرة واسعة في تنظيم كافة أنواع الرحلات السياحية.</p>
+                    <p>مع حلول عام 2025، افتتحنا مقرنا الرئيسي الجديد في القاهرة لتكون مركزاً إقليمياً لخدماتنا في الشرق الأوسط وشمال أفريقيا. نتميز بفريق عمل محترف ومتمكن يتحدث عدة لغات، ونقدم خدمات مخصصة تلبي توقعات عملائنا الذين يبحثون عن تجربة سفر استثنائية.</p>
+                    <p>نؤمن بأن رحلتك يجب أن تكون تجربة فريدة تليق بك، ونسعى جاهدين لتحقيق ذلك من خلال خدماتنا المتكاملة والاهتمام بكل التفاصيل.</p>
+                    <a href="#contact" class="btn" style="margin-top: 20px;">تواصل معنا في القاهرة</a>
+                </div>
+                
+                <div class="about-image" id="aboutImage">
+                    <img src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="فريق العمل في القاهرة">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>اتصل بنا في القاهرة</h2>
+                <p>نحن هنا لمساعدتك في تخطيط رحلتك القادمة لعام 2025</p>
+            </div>
+            
+            <div class="contact-container">
+                <div class="contact-info" id="contactInfo">
+                    <h3 style="color: var(--primary-color); margin-bottom: 30px; font-size: 1.8rem;">معلومات التواصل - القاهرة</h3>
+                    
+                    <div class="contact-item" id="contactItem1">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <h4>العنوان الجديد 2025</h4>
+                            <p>حي المعادي، شارع النخيل، برج السياحة، الدور العاشر، القاهرة، مصر</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item" id="contactItem2">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div>
+                            <h4>الهاتف</h4>
+                            <p>+20 2 1234 5678</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item" id="contactItem3">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h4>البريد الإلكتروني</h4>
+                            <p>cairo2025@luxurytravel.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item" id="contactItem4">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div>
+                            <h4>ساعات العمل 2025</h4>
+                            <p>الأحد - الخميس: 9:00 صباحاً - 8:00 مساءً<br>الجمعة: 2:00 ظهراً - 8:00 مساءً<br>السبت: 10:00 صباحاً - 4:00 مساءً</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form" id="contactFormElement">
+                    <h3 style="color: var(--primary-color); margin-bottom: 25px;">أرسل رسالة</h3>
+                    <form id="contactForm">
+                        <div class="form-group" id="formGroup1">
+                            <label for="name">الاسم الكامل</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group" id="formGroup2">
+                            <label for="email">البريد الإلكتروني</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group" id="formGroup3">
+                            <label for="phone">رقم الهاتف</label>
+                            <input type="tel" id="phone" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group" id="formGroup4">
+                            <label for="service">الخدمة المطلوبة</label>
+                            <select id="service" class="form-control" required>
+                                <option value="">اختر الخدمة</option>
+                                <option value="incoming">السياحة الوافدة</option>
+                                <option value="visa">التأشيرات والخدمات القنصلية</option>
+                                <option value="ticketing">حجز التذاكر</option>
+                                <option value="haj">حج وعمرة</option>
+                                <option value="transportation">خدمات النقل</option>
+                                <option value="outgoing">السياحة الصادرة</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group" id="formGroup5">
+                            <label for="message">الرسالة</label>
+                            <textarea id="message" class="form-control" rows="5" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn" style="width: 100%;">إرسال الرسالة</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-column" id="footerCol1">
+                    <h3>Luxury Travel Service - القاهرة 2025</h3>
+                    <p>شركة رائدة في مجال الخدمات السياحية منذ عام 2008، نقدم خدمات سفر فاخرة وعالية الجودة لعملائنا الكرام من مقرنا الجديد في القاهرة.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column" id="footerCol2">
+                    <h3>روابط سريعة</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#services">خدماتنا</a></li>
+                        <li><a href="#cairo">القاهرة 2025</a></li>
+                        <li><a href="#about">من نحن</a></li>
+                        <li><a href="#contact">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column" id="footerCol3">
+                    <h3>خدماتنا 2025</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">السياحة الوافدة</a></li>
+                        <li><a href="#">التأشيرات والخدمات</a></li>
+                        <li><a href="#">حجز التذاكر</a></li>
+                        <li><a href="#">حج وعمرة</a></li>
+                        <li><a href="#">خدمات النقل</a></li>
+                        <li><a href="#">السياحة الصادرة</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column" id="footerCol4">
+                    <h3>اتصل بنا</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt" style="margin-left: 5px;"></i> المعادي، القاهرة، مصر</li>
+                        <li><i class="fas fa-phone" style="margin-left: 5px;"></i> +20 2 1234 5678</li>
+                        <li><i class="fas fa-envelope" style="margin-left: 5px;"></i> cairo2025@luxurytravel.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>جميع الحقوق محفوظة &copy; 2023-2025 Luxury Travel Service - القاهرة</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Remove no-js class if JavaScript is enabled
+        document.body.classList.remove('no-js');
+        
+        // Polyfill for older browsers - check for missing features
+        if (!window.Promise) {
+            console.log('Promise not supported - polyfill loaded');
+        }
+        
+        if (!Element.prototype.closest) {
+            console.log('Element.closest not supported - polyfill loaded');
+        }
+        
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            document.getElementById('mainMenu').classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking a link
+        const menuLinks = document.querySelectorAll('#mainMenu a');
+        menuLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                document.getElementById('mainMenu').classList.remove('active');
+            });
+        });
+        
+        // Form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('name').value;
+            const service = document.getElementById('service').value;
+            
+            // Show success message
+            alert(`شكراً ${name}! تم استلام طلبك الخاص بخدمة ${getServiceName(service)}. سوف نتصل بك في أقرب وقت.`);
+            
+            // Reset form
+            document.getElementById('contactForm').reset();
+        });
+        
+        function getServiceName(value) {
+            const services = {
+                'incoming': 'السياحة الوافدة',
+                'visa': 'التأشيرات والخدمات القنصلية',
+                'ticketing': 'حجز التذاكر',
+                'haj': 'حج وعمرة',
+                'transportation': 'خدمات النقل',
+                'outgoing': 'السياحة الصادرة'
+            };
+            
+            return services[value] || 'الخدمة المختارة';
+        }
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // GSAP Animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Register GSAP plugins
+            gsap.registerPlugin(ScrollTrigger);
+            
+            // Hero section animations
+            gsap.to('#heroTitle', {
+                opacity: 1,
+                y: 0,
+                duration: 1.5,
+                delay: 0.5,
+                ease: "power3.out"
+            });
+            
+            gsap.to('#heroText', {
+                opacity: 1,
+                y: 0,
+                duration: 1.5,
+                delay: 0.8,
+                ease: "power3.out"
+            });
+            
+            gsap.to('#heroButton', {
+                opacity: 1,
+                y: 0,
+                duration: 1.5,
+                delay: 1.1,
+                ease: "power3.out"
+            });
+            
+            gsap.to('.floating-element', {
+                opacity: 1,
+                duration: 1.5,
+                delay: 1.5,
+                stagger: 0.2,
+                ease: "power2.out"
+            });
+            
+            gsap.to('#yearBadge', {
+                opacity: 1,
+                scale: 1,
+                duration: 1,
+                delay: 0.3,
+                ease: "back.out(1.7)",
+                rotation: 360
+            });
+            
+            // Services title animation
+            gsap.to('#servicesTitle', {
+                scrollTrigger: {
+                    trigger: '#services',
+                    start: 'top 80%',
+                    toggleActions: 'play none none none'
+                },
+                opacity: 1,
+                y: 0,
+                duration: 1,
+                ease: "power3.out"
+            });
+            
+            // Service cards animation
+            gsap.utils.toArray('.service-card').forEach((card, i) => {
+                gsap.to(card, {
+                    scrollTrigger: {
+                        trigger: card,
+                        start: 'top 85%',
+                        toggleActions: 'play none none none'
+                    },
+                    opacity: 1,
+                    y: 0,
+                    duration: 1,
+                    delay: i * 0.1,
+                    ease: "power3.out"
+                });
+            });
+            
+            // Cairo highlight animation
+            gsap.to('#cairoTitle', {
+                scrollTrigger: {
+                    trigger: '#cairo',
+                    start: 'top 80%',
+                    toggleActions: 'play none none none'
+                },
+                opacity: 1,
+                y: 0,
+                duration: 1,
+                ease: "power3.out"
+            });
+            
+            // About section animations
+            gsap.to('#aboutText', {
+                scrollTrigger: {
+                    trigger: '#about',
+                    start: 'top 80%',
+                    toggleActions: 'play none none none'
+                },
+                opacity: 1,
+                x: 0,
+                duration: 1.2,
+                ease: "power3.out"
+            });
+            
+            gsap.to('#aboutImage', {
+                scrollTrigger: {
+                    trigger: '#about',
+                    start: 'top 80%',
+                    toggleActions: 'play none none none'
+                },
+                opacity: 1,
+                x: 0,
+                duration: 1.2,
+                delay: 0.2,
+                ease: "power3.out"
+            });
+            
+            // Contact section animations
+            gsap.to('#contactInfo', {
+                scrollTrigger: {
+                    trigger: '#contact',
+                    start: 'top 80%',
+                    toggleActions: 'play none none none'
+                },
+                opacity: 1,
+                x: 0,
+                duration: 1,
+                ease: "power3.out"
+            });
+            
+            gsap.to('#contactFormElement', {
+                scrollTrigger: {
+                    trigger: '#contact',
+                    start: 'top 80%',
+                    toggleActions: 'play none none none'
+                },
+                opacity: 1,
+                x: 0,
+                duration: 1,
+                delay: 0.2,
+                ease: "power3.out"
+            });
+            
+            // Contact items animation
+            gsap.utils.toArray('.contact-item').forEach((item, i) => {
+                gsap.to(item, {
+                    scrollTrigger: {
+                        trigger: '#contact',
+                        start: 'top 70%',
+                        toggleActions: 'play none none none'
+                    },
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.8,
+                    delay: 0.5 + (i * 0.1),
+                    ease: "power3.out"
+                });
+            });
+            
+            // Form groups animation
+            gsap.utils.toArray('.form-group').forEach((group, i) => {
+                gsap.to(group, {
+                    scrollTrigger: {
+                        trigger: '#contact',
+                        start: 'top 70%',
+                        toggleActions: 'play none none none'
+                    },
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.8,
+                    delay: 0.8 + (i * 0.1),
+                    ease: "power3.out"
+                });
+            });
+            
+            // Footer columns animation
+            gsap.utils.toArray('.footer-column').forEach((col, i) => {
+                gsap.to(col, {
+                    scrollTrigger: {
+                        trigger: 'footer',
+                        start: 'top 90%',
+                        toggleActions: 'play none none none'
+                    },
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.8,
+                    delay: i * 0.15,
+                    ease: "power3.out"
+                });
+            });
+            
+            // Continuous animation for year badge
+            gsap.to('#yearBadge', {
+                rotation: 360,
+                duration: 20,
+                repeat: -1,
+                ease: "none"
+            });
+            
+            // Text animation for hero title
+            gsap.to('#heroTitle', {
+                text: "رحلات فاخرة تليق بك في القاهرة 2025",
+                duration: 2,
+                delay: 0.5,
+                ease: "none"
+            });
+        });
+        
+        // Fallback for browsers that don't support IntersectionObserver
+        if (!('IntersectionObserver' in window)) {
+            console.log('IntersectionObserver not supported - using fallback');
+            // Simple fallback: show all elements immediately
+            setTimeout(function() {
+                const animatedElements = document.querySelectorAll('.service-card, .section-title h2, .about-text, .about-image, .contact-info, .contact-form, .footer-column');
+                animatedElements.forEach(el => {
+                    el.style.opacity = '1';
+                    el.style.transform = 'none';
+                });
+            }, 500);
+        }
+    </script>
+</body>
+</html>
